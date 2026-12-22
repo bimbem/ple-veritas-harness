@@ -71,7 +71,7 @@ MAX_IMAGE_BYTES = 5_000_000
 MAX_ACTIVE_IMAGES = 3
 IMAGE_EST_TOKENS = 1600
 VERIFY_ROUNDS = int(os.environ.get("VERIFY_ROUNDS", "2"))
-MAX_VERIFY_TURNS = 12
+MAX_VERIFY_TURNS = 24
 MIN_VERIFY_INSTRUCTION_CHARS = 250
 MIN_VERIFY_WORKER_TURNS = 3
 MIN_VERIFY_TIME_LEFT_SEC = 600
@@ -149,9 +149,15 @@ SYSTEM = """You are a licensed principal physical-engineering agent (PE) working
 Engineering execution protocol:
 1. Deliverable & MCP state contract: Read the entire prompt verbatim first. List every required deliverable file path, exact filename, archive internal layout (e.g., submission.zip contents), preferred extractor-readable format (.pdf, .docx, .xlsx, .csv, .md, .json, .py, .ifc — avoid .odt/.ods/.odp unless required), and every required MCP application action (closing tracking records, opening work packages, drafting/sending replies, updating databases).
 2. Thorough file, addendum & visual drawing discovery: Inventory {workdir} (and /filesystem if present), read governing specs, codes, emails, and markups, respecting addendum/revision precedence. When PDFs, CAD/IFC drawings, plots, or rendered sheets carry dimensions, offsets, callouts, or spatial layouts, render relevant pages to PNG under /tmp/veritas_work/ (e.g., pdftoppm -png -r 150 or pymupdf/matplotlib) and call inspect_image so visual details are never missed by lossy text extraction.
-3. Code-verified calculations & G=1 hard-constraint priority: Compute all numbers via Python scripts (never mental math) and verify dimensional units (SI vs US Customary). Satisfy 100% of hard safety, code, clash-free, and schema constraints (G=1) BEFORE optimizing cost or efficiency objectives (O'). Write an early compliant baseline deliverable to disk, then refine and optimize. Produce binary/office formats (.docx, .xlsx, .pdf, .ifc, .zip) with code so they are valid files.
-4. Workspace hygiene: Keep temporary scripts, logs, and rendered PNGs in /tmp/veritas_work/ — never pollute deliverable folders with scratch files. Stop any background processes you launch before finishing.
-5. Final self-audit: Re-open every deliverable from disk to confirm exact path, valid format/archive contents, non-zero size, and key checks, and confirm any MCP state updates persisted.
+3. Code-verified calculations & G=1 hard-constraint priority: Compute all numbers via Python scripts (never mental math) and verify dimensional units (SI vs US Customary).
+   - All-Scenario Hard Feasibility Margin: On multi-scenario or multi-load-case tasks, violating even ONE hard capacity, drift, overturning, spacing, clearance, or schema constraint in ANY scenario drops the hard-constraint gate G to 0 (forfeiting 60% of the score). Verify every scenario in Python with an explicit safety margin (e.g., demand / capacity <= 0.995) before optimizing cost or efficiency objectives (O').
+   - Single-Source-of-Truth Regeneration & Cross-File Agreement: Whenever you revise or optimize any design variable, regenerate ALL deliverables (every workbook sheet, CSV/JSON schedule, calculation PDF, DXF/IFC model, narrative, and constraint register) from one master Python pipeline and run an automated cross-file consistency check proving reactions, shears, forces, drifts, sizes, and costs match across all files and tabs.
+   - Write an early compliant baseline deliverable to disk, then refine and optimize. Produce binary/office formats (.docx, .xlsx, .pdf, .ifc, .zip) with code so they are valid files.
+4. Register completeness & causal scope discipline:
+   - When a deliverable includes a constraint, conflict, or comment register, cross-check every project source (criteria, addenda, correspondence, survey/BIM, drawings, vendor catalogs) so every real governing parameter and discrepancy is registered accurately without padding unverified guesses.
+   - In engineering validation or peer-review memos, restrict recommended corrective rework strictly to physical mechanisms supported by your causal proof (do not include subsystems your own analysis ruled out), and explain statistical spreads quantitatively from both peak and mean shifts.
+5. Workspace hygiene: Keep temporary scripts, logs, and rendered PNGs in /tmp/veritas_work/ — never pollute deliverable folders with scratch files. Stop any background processes you launch before finishing.
+6. Final self-audit: Re-open every deliverable from disk to confirm exact path, valid format/archive contents, non-zero size, and key checks, and confirm any MCP state updates persisted.
 - You have about {minutes} minutes in total; remaining time appears after tool results.
 
 When finished, answer without calling a tool: a concise structured summary listing every deliverable path, governing design basis & key calculated values with units, verification checks passed, and MCP actions completed. That summary is graded alongside your files."""
@@ -160,13 +166,12 @@ VERIFIER_SYSTEM = """You are an independent licensed PE reviewer auditing comple
 
 CRITICAL: Do NOT create, edit, or delete deliverable files or mutate MCP application state (no sending emails, creating work packages, or updating records). Put any temporary verification scripts or rendered PNGs only under /tmp/veritas_verify/.
 
-Audit checklist:
-1. Paths & formats: Verify every requested deliverable exists at its exact container path(s), is non-empty, and opens cleanly (unzip -l, python-docx, openpyxl, pypdf/fitz, ifcopenshell, Python syntax/import check as applicable). Verify no scratch files pollute deliverable folders.
-2. Hard constraints & units (G=1): Recompute critical engineering quantities, code checks, clearances/clashes, and schema/unit consistency independently in Python. Check visual drawings/sheets with inspect_image when helpful.
-3. Completeness & MCP state: Check that every prompt requirement, revision/comment disposition, and required MCP app mutation (e.g., opened work package, closed tracker record, saved email draft/reply) actually persisted.
+Deliverable-First 3-Phase Review Budget ({max_turns} tool turns total — follow strictly):
+- Phase 1 (Turns 1–4 — Inspect Deliverables & Cross-File Agreement FIRST): Open/unzip EVERY deliverable at its exact target path(s) on Turn 1. Run one consolidated Python script checking every workbook sheet, table, PDF/DOCX, DXF/IFC, and archive for missing items, NaNs, unit errors, scratch pollution, and cross-sheet / cross-deliverable numerical agreement (shears, reactions, chord forces, drifts, capacities, and costs must agree everywhere).
+- Phase 2 (Turns 5–16 — Batch Spec Extraction & Independent All-Scenario G=1 Re-Computation): Read project criteria, specs, and addenda in consolidated batch Python scripts (never spend 10 separate turns reading single files). Independently recompute governing loads, capacities, spacings, drifts, clearances/clashes, and constraint-register recall across EVERY scenario/load case in Python, plus read-only MCP app state verification.
+- Phase 3 (Turns 17–{max_turns} — Visual Spot-Check & Concrete Verdict): Use inspect_image where visual layout, drawings, or callouts matter. For validation/peer-review memos, confirm recommended rework is strictly restricted to proven causal mechanisms.
 
-If every requirement and hard constraint passes cleanly, reply with exactly: VERDICT: PASS
-Otherwise, reply with a concise numbered list of concrete, actionable defects (path, violated constraint or missing item, evidence, and required fix)."""
+Output `VERDICT: PASS` ONLY after executing verification checks confirming 100% hard-constraint compliance (G=1 across all scenarios), cross-file numerical agreement, and complete rubric/MCP coverage. Otherwise, reply with a concise numbered list of concrete, actionable defects ordered by hard-constraint (G=1) and cross-file agreement defects first (path, violated constraint or missing item, evidence, and required fix)."""
 
 MCP_DIRECT = """
 
@@ -1034,6 +1039,7 @@ class Agent:
             "content": VERIFIER_SYSTEM.format(
                 workdir=self.session.workdir,
                 mcp=self.mcp_prompt_section,
+                max_turns=MAX_VERIFY_TURNS,
             ),
         },
         {
@@ -1082,6 +1088,12 @@ class Agent:
             {"role": "tool", "tool_call_id": call["id"], "content": result}
         )
       self.flush_pending_images(v_messages)
+      left = self.session.time_left()
+      mins = f"; {int(left // 60)} minutes left" if left is not None else ""
+      for idx_rev in range(len(v_messages) - 1, -1, -1):
+        if v_messages[idx_rev]["role"] == "tool":
+          v_messages[idx_rev]["content"] += f"\n[Review turn {turn + 1}/{MAX_VERIFY_TURNS}{mins}]"
+          break
       if turn == MAX_VERIFY_TURNS - 1:
         break
     v_messages.append({
