@@ -1,0 +1,41 @@
+### Deliverable Issued
+- **File Path:** `/filesystem/Bramwick_Commons_Screen_Memo.docx` (Doc no. `IS-BRAM-2025-07-14`, Rev 2 — Superseding Memo of Record, dated `07/14/2025`, 6 pages, 428,071 bytes, with 2 embedded AMI verification figures and 11 structured tables).
+- **Superseded Prior Record:** `/filesystem/Studies/Bramwick_Commons_Screening_Memo_v1.docx` (Doc no. `IS-BRAM-2025-06-25`, Rev v1, dated `06/25/2025`, signed P. Ranganathan, countersigned M. Vellanki) — retained unmodified on disk and formally designated **SUPERSEDED** per `SRP-3 Rev 3 §4 & §6` and `RA-2025-07-01 §3.9`.
+
+---
+
+### Governing Design Basis & Key Determinations (as of 07/14/2025)
+
+1. **Overall Recommended Disposition (`SRP-3 Rev 3 §6(d)`): `ADVANCE WITHOUT STUDY AGREEMENT`**
+   - **Call Made:** Prior Memo v1 (`IS-BRAM-2025-06-25`) is **REVERSED and SUPERSEDED**. Do **not** issue Memo v1's Study Agreement package to Bramwick Commons Solar LLC on the basis of Screen D. Advance Bramwick Commons Solar (`1.8 MW AC`, Feeder `ALN-214`) on the supplemental-review track, subject to internal pre-ISA closeout of Screens A, B, C, and E (with escalation to a Study Agreement under `SRP-3 Rev 3 §2/§3` *only if* Distribution Planning or Protection Engineering records reveal a screen failure or remain technically inconclusive) and mandatory `DIS-01` Category 3, `DPS-07`, `TCS-02`, and `CEL-2025-Q2` requirements.
+
+2. **Screen D — 100%-of-Minimum-Load Screen for Solar (`SRP-3 Rev 3 §4 & §5(a)`): `PASS` (Reverses Memo v1)**
+   - **Authoritative Data Source:** `ALN-214_AMI_Interval_Load_Export.xlsx` (standing export as of `07/2025`, Alleniom AMI Data Warehouse).
+   - **Data Window & Completeness:** `07/01/2024 00:00` – `06/30/2025 23:45` (12 complete calendar months; 365 days; **35,040** fifteen-minute intervals; **0** null readings; **0** timestamp gaps).
+   - **Daytime Window Evaluated (`10:00–16:00` local time):** **8,760** fifteen-minute intervals (`10:00–15:45` start times spanning `10:00–16:00`; boundary sensitivity check inclusive of `16:00` start = **9,125** intervals with `16:00` annual minimum = `3,080 kW` → identical minimum).
+   - **Interval Exclusions:** **0 intervals excluded.** No feeder outage, load-transfer, or planned-switching log is on file as of `07/14/2025` to verify any interval as a known event under `SRP-3 §4`. Conservatively retaining the single-interval dip on `02/12/2025 11:30` (`2,400 kW`, -32.9% vs. `3,575 kW` at `11:15` and `3,689 kW` at `11:45`) still passes comfortably (excluding it would raise the daytime minimum to `2,418 kW` on `01/25/2025 10:00`, widening pass margin to `+618 kW`).
+   - **Quantitative Comparison:** Requested **1.80 MW (1,800 kW)** ≤ Governing Daytime Minimum **2.40 MW (2,400 kW)** (`02/12/2025 11:30:00`) → **75.0% utilization**, **+600 kW (+0.60 MW / 25.0%) headroom**, **0 of 8,760** daytime intervals below `1,800 kW` (passing in all 12 calendar months; monthly daytime minima range from `2,400 kW` in Feb 2025 to `4,996 kW` in Jul 2024).
+
+3. **Audit of Prior Countersigned Memo v1 (`IS-BRAM-2025-06-25`, 06/25/2025): `SUPERSEDED`**
+   - Memo v1 was issued 135 days after `SRP-3 Rev 3` took effect (`02/10/2025`) yet committed five defects:
+     1. Applied the prohibited **overnight minimum** (`1.10 MW` / `1,100 kW` on `03/23/2025 03:45 AM`, an isolated -71.7% single-interval dip) in direct violation of `SRP-3 Rev 3 §4` (*"The absolute overnight minimum shall NOT be used"*);
+     2. Misstated AMI interval cadence as **60 minutes** rather than **15 minutes** (60-minute averaging yields `2,025.00 kW` overall min and `2,603.75 kW` daytime min, never `1,100 kW`);
+     3. Cited a non-calendar-month rolling window (`06/24/2024 – 06/24/2025`) instead of the 12 complete calendar months required by `§4` (`07/01/2024 – 06/30/2025`);
+     4. Omitted required `§6(a)` application PXA identifier and `§6(c)` interval count;
+     5. Omitted ordered evaluation of Screens A, B, C, and E (`§3`, `§6(b)`).
+   - **Countersigned-Record Handling (`SRP-3 §4 & §6`; `RA-2025-07-01 §3.9`):** Retain v1 in the file, flag/stamp it **SUPERSEDED**, add a cover cross-reference to `IS-BRAM-2025-07-14 (Rev 2)`, obtain countersignature from **Meera Vellanki** (Manager, Interconnection Studies), and file within **5 business days** (no later than **Monday, 07/21/2025**).
+
+4. **Ordered Screens A, B, C, E & Program-Record Audit (as of 07/14/2025)**
+   - **Program Classification & Eligibility:** `1.8 MW` solar PV on `ALN-214` (Larkspur Ridge Substation, `12.47 kV`, Pure Generation) is **In Scope (≥500 kW), Medium-scale (1 MW–5 MW), DIS-01 Table 5-1 Category 3**, and **eligible** for supplemental review under `SRP-3 Rev 3 §2(b)` and `DIS-01 Rev 4 §4` (consistent with 5 medium-scale 1.5–2.3 MW projects currently in `'supplemental review'` on `2025-07-14_Active_Queue_Report.xlsx`).
+   - **Screen A (Aggregate DER Penetration):** `0` competing active queue entries on `ALN-214` (`2025-07-14_Active_Queue_Report.xlsx`, 380 apps), `0` entries on `SIS_Backlog_Status_2025-07.xlsx`, `Standards_Conflict_Hold_List.xlsx`, and `Abnormality_Hold_List.xlsx`, and `4.9 MW` published available capacity on `HCM-2024-Q2` (`1.8 MW = 36.7%`). Flags ICQ PXA reconciliation gap (no PXA ID assigned/listed for Bramwick Commons in 07/14/2025 exports), lack of feeder-ID columns in `Existing_DER_Register_Extract.xlsx` and `2025-07-14_On_Hold_Queue_Report.xlsx`, and absence of a numeric penetration % in `DIS-01 Rev 4`.
+   - **Screen B (Voltage Regulation & Flicker):** `HCM-2024-Q2` documents a `12/2023` planning study for `ALN-214` (19 months old — within `SRP-3 §3`'s 24-month currency window) with `4.9 MW` headroom and notes Bramwick Commons pre-application dialogue; requires attaching the underlying `12/2023` planning study / impedance data from Distribution Planning (June Halloway) prior to ISA drafting.
+   - **Screen C (Short-Circuit Contribution):** Not evaluated in v1; requires Distribution Protection Engineering confirmation of `≤87.5%` interrupting rating and `DPS-07` coordination margins prior to ISA drafting.
+   - **Screen E (Reverse Power Flow at Substation):** `1.80 MW ≤ 2.40 MW` daytime feeder minimum indicates `≥600 kW` net forward flow at the `ALN-214` feeder head during `10:00–16:00` absent unrecorded feeder DER; requires Distribution Planning/Protection verification of Larkspur Ridge substation transformer certified reverse-power capability, multi-feeder aggregate DER (including `ALN-205`), and reverse-power protective settings prior to ISA drafting.
+   - **Surviving Mandatory Requirements (`SRP-3 §3` closing paragraph):** Category 3 **utility-owned POI recloser** required under *both* `DIS-01 Table 5-1 Category 3` and `DPS-07 §4.2` (no standards conflict; no `ERP-9 / Form ER-11` referral needed on the recloser mandate), dedicated protection relay, customer-owned lockable visible-break disconnect, bidirectional revenue meter, utility-owned **RTU & live SCADA telemetry** as a mandatory condition of PTO (`TCS-02 §5`; ~8-month RTU/recloser supplier lead time per `SCADA-EQP-2025-06`), and inverter/PCS verification against `CEL-2025-Q2` (`04/30/2025`).
+
+---
+
+### Verification Checks Passed & Workspace Status
+- **Automated Quantitative & Schema Audit:** 39/39 required numeric metrics, timestamps, regulatory citations, and `SRP-3 §6(a)–(f)` mandatory elements verified directly on `/filesystem/Bramwick_Commons_Screen_Memo.docx` (valid OOXML `.docx`, 428,071 bytes).
+- **Visual Layout Inspection:** All 6 pages rendered via LibreOffice to PDF/PNG and visually inspected via `inspect_image` — confirmed crisp sans-serif typography (`DejaVu Sans`), fixed table column widths, clean repeating headers, zero text clipping or mid-word wraps, embedded high-resolution Figures 1 & 2, and clean signature/countersignature block.
+- **Workspace & MCP Status:** Scratch scripts and rendered PNGs kept strictly in `/tmp/veritas_work/`; `/filesystem/Studies/Bramwick_Commons_Screening_Memo_v1.docx` left unmodified; no unrequested MCP mutations performed (required OpenProject WP #46 update and §3.9 weekly reporting documented in Section 6 Action Table).
